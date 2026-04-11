@@ -10,7 +10,7 @@ import (
 
 // TestConcurrentBooking_ExactlyOneWins tests that when multiple goroutines attempt to book the same seat concurrently, exactly one succeeds and the rest fail with the expected error.
 func TestConcurrentBooking_ExactlyOneWins(t *testing.T) {
-	store := NewMemoryStore()
+	store := NewConcurrentStore()
 	svc := NewService(store)
 
 	const numGoroutines = 100_000
